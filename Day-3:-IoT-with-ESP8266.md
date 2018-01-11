@@ -53,7 +53,7 @@ After installing the USB to Serial driver, the board will be recognized by the A
 
 ***
 # I. Test Project: Blink a LED
-## 1. Wiring Guide
+## Wiring Guide
 Construct the circuit below. Note that the long leg of the LED is on the right side and connected to the
 330 ohm resistor. The short left leg of the LED is connected to GND of the board.
 ![WiringDiagram](https://github.com/coolnumber9/aclc-ws/blob/master/images/BlinkLED-WiringDiagram.png)
@@ -63,7 +63,7 @@ to **Tools>Port** and select the COMxx number where your CP210x USB to Serial ch
 ![IDE-COM-Port](https://github.com/coolnumber9/aclc-ws/blob/master/images/IDE-COM-Port.png)
 
 ## Upload the Code
-Create a new Arduino sketch by going to File>New . Copy the code below and paste it in the Arduino
+1. Create a new Arduino sketch by going to File>New . Copy the code below and paste it in the Arduino
 IDE. Compile the code and save it to your desired location.
 ```C
 /*
@@ -83,6 +83,185 @@ void loop() {
 }
 ```
 
-Upload the code to the ESP8266 WiFi Development board by clicking on the arrow Upload button.
+2. Upload the code to the ESP8266 WiFi Development board by clicking on the arrow Upload button.
 
-After uploading the code, you should see that the red LED will turn ON and OFF every second. Yey! 
+3. After uploading the code, you should see that the red LED will turn ON and OFF every second. Yey! 
+
+***
+# II. Test Project: Blink a LED over WiFi (WiFi Webserver)
+Using the same circuit from the previous example, we will control the blink of the LED wirelessly through
+WiFi connection. To do this, simply copy the code below and paste it in your Arduino IDE. You can also
+create a new project file by opening up a new sketch from **File>New**.
+
+```C
+/*
+* This sketch demonstrates how to set up a simple (local) Web server.
+* It will turn an LED ON and OFF using WiFi Connection with commands:
+* serverIP/gpio/0 , where serverIP is the IP address of the ESP8266 board and 0 is OFF
+* serverIP/gpio/1 , where serverIP is the IP address of the ESP8266 board and 1 is ON
+*/
+#include <ESP8266WiFi.h>
+const char* ssid = "__ENTER_YOUR_WIFI_SSID_HERE__";
+const char* password = "__ENTER_YOUR_WIFI_ACCESS_PASSWORD_HERE__";
+
+// Create an instance of the server
+// specify the port to listen on as an argument
+WiFiServer server(80);
+
+void setup() {
+  Serial.begin(115200);
+  delay(10);
+  
+  // prepare GPIO2
+  pinMode(13, OUTPUT);
+  digitalWrite(13, 0);
+  
+  // Connect to WiFi network
+  Serial.println();
+  Serial.println();
+  Serial.print("Connecting to ");
+  Serial.println(ssid);
+  
+  WiFi.begin(ssid, password);
+  
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  
+  Serial.println("");
+  Serial.println("WiFi connected");
+  
+  // Start the server
+  server.begin();
+  Serial.println("Server started");
+  // Print the IP address
+  Serial.println(WiFi.localIP());
+}
+
+void loop() {
+// Check if a client has connected
+  WiFiClient client = server.available();
+  if (!client) {
+    return;
+  }
+
+// Wait until the client sends some data
+  Serial.println("new client");
+  while(!client.available()){
+    delay(1);
+  }
+
+// Read the first line of the request
+  String req = client.readStringUntil('\r');
+  Serial.println(req);
+  client.flush();
+
+// Match the request
+  int val;
+  if (req.indexOf("/gpio/0") != -1) {
+    val = 0;
+  }
+  else if (req.indexOf("/gpio/1") != -1) {
+    val = 1;
+  }
+  else {
+    Serial.println("invalid request");
+    client.stop();
+    return;
+  }
+// Set GPIO2 according to the request
+  digitalWrite(13, val);
+  client.flush();
+// Prepare the response
+  String s = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n<!DOCTYPE HTML>\r\n<html>\r\nGPIO is now ";
+  s += (val)?"high":"low";
+  s += "</html>\n";
+
+// Send the response to the client
+  client.print(s);
+// buttons to turn the LED ON (/gpio/1) or OFF (/gpio/0)
+  client.println("<br><br>");
+  client.println("Click <a href=\"/gpio/1\">here</a> turn the LED on pin 13 ON<br>");
+  client.println("Click <a href=\"/gpio/0\">here</a> turn the LED on pin 13 OFF<br>");
+  client.println("</html>");
+  delay(1);
+  Serial.println("Client disonnected");
+}
+```
+_______ TO be filled out _______________
+***
+# III. Test Project: Ping a live website from the Internet
+For this example we will be connecting to the Internet! And of course through WiFi! We will get a query on a live website on the internet to know that our ESP8266 WiFi Dev Board is connected and can send or receive data over the internet. Simply copy the code below and paste it in your Arduino IDE. Compile and Upload the code to the board just like from the previous example.
+
+```C
+/*
+* Simple HTTP get webclient test
+*/
+#include <ESP8266WiFi.h>
+const char* ssid = "__ENTER_YOUR_WIFI_SSID_HERE__";
+const char* password = "__ENTER_YOUR_WIFI_ACCESS_PASSWORD_HERE__";
+const char* host = "www.example.com";
+
+void setup() {
+  Serial.begin(115200);
+  delay(100);
+  // We start by connecting to a WiFi network
+  Serial.println();
+  Serial.println();
+  Serial.print("Connecting to ");
+  Serial.println(ssid);
+  
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("");
+  Serial.println("WiFi connected");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());
+}
+
+int value = 0;
+
+void loop() {
+  delay(5000);
+  ++value;
+  Serial.print("connecting to ");
+  Serial.println(host);
+
+  // Use WiFiClient class to create TCP connections
+  WiFiClient client;
+  const int httpPort = 80;
+  if (!client.connect(host, httpPort)) {
+  Serial.println("connection failed");
+  return;
+  }
+
+  // We now create a URI for the request
+  String url = "/index.html";
+  Serial.print("Requesting URL: ");
+  Serial.println(url);
+
+  // This will send the request to the server
+  client.print(String("GET ") + url + " HTTP/1.1\r\n" +
+  "Host: " + host + "\r\n" +
+  "Connection: close\r\n\r\n");
+  delay(500);
+
+  // Read all the lines of the reply from server and print them to Serial
+  while (client.available()) {
+  String line = client.readStringUntil('\r');
+  Serial.print(line);
+  }
+  
+  Serial.println();
+  Serial.println("closing connection");
+}
+```
+_____ To be filled out... _________
+
+
+***
+# Creating a WiFi Weather Station using Arduino + ESP8266 + DHT22 or DHT11
