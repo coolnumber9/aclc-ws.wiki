@@ -1,18 +1,31 @@
-> Notes here are mostly borrowed from BitStoc Electronics content/materials.
+> Notes here are mostly borrowed from BitStoc Electronics content/materials which are also built on top of other tutorials. I rephrased statements, updated some content (screenshots and texts), and added overall improvements.
 
 ***
 # Creating a WiFi Weather Station using Arduino + ESP8266 + DHT22
+In this project, we will create a simple Weather Station over a WiFi connection. Temperature and Humidity are read from the sensor (DHT22) and then the readings can be viewed on a browser.
+
+## HW Requirements
+* ESP8266 WiFi Development Board
+* DHT22 Temperature and Humidity Sensor
+* USB A to micro B cable
+* Breadboard
+* Connecting Wires
+* 10K Resistor
+
 ## Wiring Guide
-Construct the circuit shown below. The 3.3V and GND pins of the ESP8266 WiFi Dev board is connected to the Power and GND rails of the breadboard. The first pin of the DHT22 is connected to Power 3.3V, pin 2 of DHT22 is connected to
-(GPIO2) D4, also in pin 2 is a 10k ohm resistor and the other end is connected to 3.3V, pin 3 is open and
-pin 4 is connected to Ground rail.
+Construct the circuit shown below. The 3.3V and GND pins of the ESP8266 WiFi Dev board is connected to the Power and GND rails of the breadboard. The first pin of the DHT22 is connected to Power 3.3V, pin 2 of DHT22 is connected to (GPIO2) **D4**, also in pin 2 is a 10k ohm resistor and the other end is connected to 3.3V, pin 3 is open and pin 4 is connected to Ground rail.
 
 ![WifiWeatherStation-Wiring](https://github.com/coolnumber9/aclc-ws/blob/master/images/WiringDiagram-WeatherStation.png)
 
-## Setting Up a Third-Party Library
-... To be filled out..._______________
+## Add a Library
+1. Download the example from this [link](https://drive.google.com/open?id=0B5RP5NsysFygZzE4bE9JZ04yUEk).
+2. Extract the folder “**dht_tester**” from the zip file “**dht_tester.zip**”. Copy the “**dht_tester**” folder, go to the folder location of your Arduino libraries (**C:\Program Files (x86)\Arduino\libraries**) folder and paste the “**dht_tester**” folder there.
+
+![dht-tester-folder](https://github.com/coolnumber9/aclc-ws/blob/master/images/dht-tester-lib-folder.png)
 
 ## Upload the Code
+1. Create a new sketch.
+
 ```C
 /*
   WiFi Weather Station with ESP8266 by BITSTOC Electronics
@@ -77,7 +90,6 @@ void setup(void)
   Serial.print("Connected to ");
   Serial.println(ssid);
   Serial.print("IP address: ");
-  Serial.print("IP address: ");
   Serial.println(WiFi.localIP());
   server.on("/", handle_root);
   server.on("/temp", []() { // if you add this subdirectory to your webserver call, you get text below :)
@@ -120,4 +132,37 @@ void gettemperature() {
   }
 }
 ```
-___To be filled out...___
+2. Before you Compile and Upload the code provided above, change the WiFi access credentials of the following lines.
+```C
+#include <ESP8266WiFi.h>
+const char* ssid = "__ENTER_YOUR_WIFI_SSID_HERE__";
+const char* password = "__ENTER_YOUR_WIFI_ACCESS_PASSWORD_HERE__";
+```
+3. After setting up your WiFi name and password in the code, Compile and Upload the code to the board. Now open the Serial Monitor from the Arduino IDE by clicking the magnifying glass button at the upper right corner. 
+
+![done-uploading-code](https://github.com/coolnumber9/aclc-ws/blob/master/images/DoneUploadingWiFiWeatherStationSketch.png)
+
+4. When you open the Serial Monitor set the baud to **115200**. Take note of the IP Address shown in your Serial monitor. For example: **192.168.1.5**. You should see an output like the one below.
+
+![SerialMonitor](https://github.com/coolnumber9/aclc-ws/blob/master/images/SerialMonitor.png)
+
+![weather-station-serial-monitor](https://github.com/coolnumber9/aclc-ws/blob/master/images/DHTWeatherReadingServer-SerialMonitor.png)
+
+If you have **PUTTY**, you may also use it instead of the Serial Monitor provided built-in by the Arduino IDE.
+
+![serial-putty](https://github.com/coolnumber9/aclc-ws/blob/master/images/Serial-Putty.png)
+
+## What you should see
+Now we are going to view the temperature and humidity. Using your computer or mobile phone connected to the same WiFi network with your board, open your favorite web browser and go to the IP Address shown in your Serial Monitor.
+
+Once connected to the server, you will see this.
+
+![ws-server-up](https://github.com/coolnumber9/aclc-ws/blob/master/images/ws-server-up.png)
+
+In order to get the temperature and humidity to be displayed, type in the keyword **/temp** or **/humidity** after the **IP_Address**.
+
+![ws-humidity](https://github.com/coolnumber9/aclc-ws/blob/master/images/ws-humidity.png)
+
+![ws-temp](https://github.com/coolnumber9/aclc-ws/blob/master/images/ws-temp.png)
+
+**That's it! Well done! Be sure to review the code to understand how the sensor reads the data and how the server displays the reading on the browser.**
