@@ -41,6 +41,7 @@ The easiest way to program the WiFi ESP8266 Development board is through the Ard
 3. Click OK to close the Preferences Tab.
 
 4. Go to **Tools>Board>Boards Manager**. Scroll down below and you should see the esp8266 by ESP8266 Community column board installation. Click on the dropdown menu and choose the latest stable release and then Install. Wait for the installation to finish and your esp8266 board will be listed in the compatible boards.
+
 ![Boards-Manager](https://github.com/coolnumber9/aclc-ws/blob/master/images/IDE-BoardsManager.png)
 ![Boards-Manager-2](https://github.com/coolnumber9/aclc-ws/blob/master/images/IDE-BoardsManager2.png)
 
@@ -60,10 +61,11 @@ Construct the circuit below. Note that the long leg of the LED is on the right s
 
 Now in your Arduino IDE go to **Tools>Board** and click on the **NodeMCU 1.0 (ESP-12E Module)**. Then go
 to **Tools>Port** and select the COMxx number where your CP210x USB to Serial chip is installed.
-![IDE-COM-Port](https://github.com/coolnumber9/aclc-ws/blob/master/images/IDE-COM-Port.png)
+
+![IDE-COM-Port](https://github.com/coolnumber9/aclc-ws/blob/master/images/NodeMCU-COM-Port-5.png)
 
 ## Upload the Code
-1. Create a new Arduino sketch by going to File>New . Copy the code below and paste it in the Arduino
+1. Create a new Arduino sketch by going to **File>New** . Copy the code below and paste it in the Arduino
 IDE. Compile the code and save it to your desired location.
 ```C
 /*
@@ -85,11 +87,11 @@ void loop() {
 
 2. Upload the code to the ESP8266 WiFi Development board by clicking on the arrow Upload button.
 
-3. After uploading the code, you should see that the red LED will turn ON and OFF every second. Yey! 
+3. After uploading the code, you should see that the red LED will turn ON and OFF every second. Well done! 
 
 ***
 # II. Test Project: Blink a LED over WiFi (WiFi Webserver)
-Using the same circuit from the previous example, we will control the blink of the LED wirelessly through
+1. Using the same circuit from the previous example, we will control the blink of the LED wirelessly through
 WiFi connection. To do this, simply copy the code below and paste it in your Arduino IDE. You can also
 create a new project file by opening up a new sketch from **File>New**.
 
@@ -189,7 +191,36 @@ void loop() {
   Serial.println("Client disonnected");
 }
 ```
-_______ TO be filled out _______________
+2. Before you Compile and Upload the code provided above, change the WiFi access credentials of the following lines.
+```C
+#include <ESP8266WiFi.h>
+const char* ssid = "__ENTER_YOUR_WIFI_SSID_HERE__";
+const char* password = "__ENTER_YOUR_WIFI_ACCESS_PASSWORD_HERE__";
+```
+3. After setting up your WiFi name and password in the code, Compile and Upload the code to the board. Now open the Serial Monitor from the Arduino IDE by clicking the magnifying glass button at the upper right corner. 
+
+![SerialMonitor](https://github.com/coolnumber9/aclc-ws/blob/master/images/SerialMonitor.png)
+
+4. When you open the Serial Monitor set the baud to **115200**. Take note of the IP Address shown in your Serial monitor. For example: **192.168.1.5**. You should see an output like the one below.
+
+![IPAddressOnSerialMonitor](https://github.com/coolnumber9/aclc-ws/blob/master/images/IPAddressOnSerialMonitor.png)
+
+5. Now get a wireless-capable device (laptop/smartphone/tablet) and connect to the same WiFi Router access point where your ESP8266 WiFi Dev Board is connected.
+
+6. From your wireless device, open your favorite web browser and type in the format: **“IP_Address”/gpio/1**, where in this example the IP_Address is **192.168.1.5**.
+
+So in the browser we will type in **192.168.1.5/gpio/1** then hit Enter. With this URL you will see that the **LED **connected to **pin D7 (GPIO13)** will turn **ON**!
+
+Your browser will also show like below.
+
+![GPIO-1-mobile](https://github.com/coolnumber9/aclc-ws/blob/master/images/mobile-gpio_1_close-up.png)
+
+7. Next, type in **192.168.1.5/gpio/0** and you will see that **D7 (GPIO13)** will turn **OFF**!. You can also click the “Click **here**” text to turn the **LED on and OFF**.
+
+![GPIO-0-mobile](https://github.com/coolnumber9/aclc-ws/blob/master/images/mobile-gpio_0_close-up.png)
+
+Well done! You can now blink the LED using a WiFi connection!
+
 ***
 # III. Test Project: Ping a live website from the Internet
 For this example we will be connecting to the Internet! And of course through WiFi! We will get a query on a live website on the internet to know that our ESP8266 WiFi Dev Board is connected and can send or receive data over the internet. Simply copy the code below and paste it in your Arduino IDE. Compile and Upload the code to the board just like from the previous example.
