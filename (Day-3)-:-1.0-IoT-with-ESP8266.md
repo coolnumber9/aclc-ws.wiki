@@ -18,7 +18,7 @@ pupose I/O’s.
 
 There are 9 Digital Input & Output pins for general use and labeled as (GPIO16) **D0**, (GPIO5) **D1**, (GPIO4)
 **D2**, (GPIO0) **D3**, (GPIO2) **D4**, (GPIO14) **D5**, (GPIO12) **D6**, (GPIO13) **D7**, (GPIO15) **D8**.
-The board has 1 Analog Input pin labeled as (ADC) A0.
+The board has 1 Analog Input pin labeled as (ADC) **A0**.
 
 ## HW Requirements
 * ESP8266 WiFi Development Board
