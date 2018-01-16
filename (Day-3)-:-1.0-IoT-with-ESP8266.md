@@ -1,4 +1,4 @@
-> Notes here are mostly borrowed from BitStoc Electronics content/materials. I rephrased and updated some content, and added overall improvements.
+> Notes here are mostly borrowed from BitStoc Electronics content/materials. I rephrased and updated some content (screenshots and texts), and added overall improvements.
 
 ***
 
@@ -16,8 +16,8 @@ The ESP8266 WiFi Development board pins out a 3.3V and GND port and the Serial C
 Tx and RX although let’s leave those pins for now. The board pins out the SPI/i2C pins and many general
 pupose I/O’s.
 
-There are 9 Digital Input & Output pins for general use and labeled as (GPIO16) D0, (GPIO5) D1, (GPIO4)
-D2, (GPIO0) D3, (GPIO2) D4, (GPIO14) D5, (GPIO12) D6, (GPIO13) D7, (GPIO15)D8.
+There are 9 Digital Input & Output pins for general use and labeled as (GPIO16) **D0**, (GPIO5) **D1**, (GPIO4)
+**D2**, (GPIO0) **D3**, (GPIO2) **D4**, (GPIO14) **D5**, (GPIO12) **D6**, (GPIO13) **D7**, (GPIO15) **D8**.
 The board has 1 Analog Input pin labeled as (ADC) A0.
 
 ## HW Requirements
@@ -58,7 +58,7 @@ Construct the circuit below. Note that the long leg of the LED is on the right s
 330 ohm resistor. The short left leg of the LED is connected to GND of the board.
 ![WiringDiagram](https://github.com/coolnumber9/aclc-ws/blob/master/images/BlinkLED-WiringDiagram.png)
 
-Now in your Arduino IDE go to Tools>Board and click on the **NodeMCU 1.0 (ESP-12E Module)**. Then go
+Now in your Arduino IDE go to **Tools>Board** and click on the **NodeMCU 1.0 (ESP-12E Module)**. Then go
 to **Tools>Port** and select the COMxx number where your CP210x USB to Serial chip is installed.
 ![IDE-COM-Port](https://github.com/coolnumber9/aclc-ws/blob/master/images/IDE-COM-Port.png)
 
