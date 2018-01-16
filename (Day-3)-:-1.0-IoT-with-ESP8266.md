@@ -215,15 +215,17 @@ Your browser will also show like below.
 
 ![GPIO-1-mobile](https://github.com/coolnumber9/aclc-ws/blob/master/images/mobile-gpio_1_close-up.png)
 
-7. Next, type in **192.168.1.5/gpio/0** and you will see that **D7 (GPIO13)** will turn **OFF**!. You can also click the “Click **here**” text to turn the **LED on and OFF**.
+7. Next, type in **192.168.1.5/gpio/0** and you will see that **D7 (GPIO13)** will turn **OFF**! You can also click the “Click **here**” text to turn the **LED on and OFF**.
 
 ![GPIO-0-mobile](https://github.com/coolnumber9/aclc-ws/blob/master/images/mobile-gpio_0_close-up.png)
 
-Well done! You can now blink the LED using a WiFi connection!
+Well done! You can now blink the LED over a WiFi connection!
 
 ***
 # III. Test Project: Ping a live website from the Internet
-For this example we will be connecting to the Internet! And of course through WiFi! We will get a query on a live website on the internet to know that our ESP8266 WiFi Dev Board is connected and can send or receive data over the internet. Simply copy the code below and paste it in your Arduino IDE. Compile and Upload the code to the board just like from the previous example.
+For this example we will be connecting to the Internet! And of course through WiFi! We will get a query on a live website on the internet to know that our ESP8266 WiFi Dev Board is connected and can send or receive data over the internet. 
+
+1. Simply copy the code below and paste it in your Arduino IDE. Compile and Upload the code to the board just like from the previous example.
 
 ```C
 /*
@@ -291,4 +293,22 @@ void loop() {
   Serial.println("closing connection");
 }
 ```
-_____ To be filled out... _________
+2. Before you Compile and Upload the code provided above, change the WiFi access credentials of the following lines.
+```C
+#include <ESP8266WiFi.h>
+const char* ssid = "__ENTER_YOUR_WIFI_SSID_HERE__";
+const char* password = "__ENTER_YOUR_WIFI_ACCESS_PASSWORD_HERE__";
+```
+3. After setting up your WiFi name and password in the code, Compile and Upload the code to the board. Now open the Serial Monitor from the Arduino IDE by clicking the magnifying glass button at the upper right corner. 
+
+![SerialMonitor](https://github.com/coolnumber9/aclc-ws/blob/master/images/SerialMonitor.png)
+
+4. When you open the Serial Monitor set the baud to **115200**. You should see an output like the one below.
+
+![ExtractHTMLFromWeb1](https://github.com/coolnumber9/aclc-ws/blob/master/images/ExtractingHtmlFromTheWeb1.png)
+![ExtractHTMLFromWeb2](https://github.com/coolnumber9/aclc-ws/blob/master/images/ExtractingHtmlFromTheWeb2.png)
+
+5. In our code, we query a request from the website **www.example.com** and display the text from the
+website page **www.example.com/index.html**.
+
+**Congratulations!** Your ESP8266 WiFi Development board is connected to the internet. We are ready to make IoT projects!!!
