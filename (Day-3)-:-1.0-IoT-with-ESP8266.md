@@ -1,4 +1,4 @@
-> Notes here are mostly borrowed from BitStoc Electronics content/materials. I rephrased and updated some content (screenshots and texts), and added overall improvements.
+> Notes here are mostly borrowed from BitStoc Electronics content/materials which are also built on top of other tutorials. I rephrased statements, updated some content (screenshots and texts), and added overall improvements.
 
 ***
 
