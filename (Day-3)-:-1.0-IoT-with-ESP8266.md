@@ -26,7 +26,7 @@ The board has 1 Analog Input pin labeled as (ADC) **A0**.
 * Breadboard
 * Connecting Wires
 * LED
-* Resistor
+* 330 Ohm Resistor
 
 ## Setting Up the IDE
 The easiest way to program the WiFi ESP8266 Development board is through the Arduino IDE. Install the latest Arduino IDE from https://www.arduino.cc/en/Main/Software. After installing the latest version of the IDE, follow the steps below.
