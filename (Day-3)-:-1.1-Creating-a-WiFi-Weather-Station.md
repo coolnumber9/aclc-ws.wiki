@@ -18,7 +18,7 @@ Construct the circuit shown below. The 3.3V and GND pins of the ESP8266 WiFi Dev
 ![WifiWeatherStation-Wiring](https://github.com/coolnumber9/aclc-ws/blob/master/images/WiringDiagram-WeatherStation.png)
 
 ## Add a Library
-1. Download the example from this [link](https://drive.google.com/open?id=0B5RP5NsysFygZzE4bE9JZ04yUEk).
+1. Download the DHT sensor library from this [link](https://drive.google.com/open?id=0B5RP5NsysFygZzE4bE9JZ04yUEk).
 2. Extract the folder “**dht_tester**” from the zip file “**dht_tester.zip**”. Copy the “**dht_tester**” folder, go to the folder location of your Arduino libraries (**C:\Program Files (x86)\Arduino\libraries**) folder and paste the “**dht_tester**” folder there.
 
 ![dht-tester-folder](https://github.com/coolnumber9/aclc-ws/blob/master/images/dht-tester-lib-folder.png)
