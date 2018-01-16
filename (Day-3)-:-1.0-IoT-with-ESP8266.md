@@ -209,9 +209,7 @@ const char* password = "__ENTER_YOUR_WIFI_ACCESS_PASSWORD_HERE__";
 
 6. From your wireless device, open your favorite web browser and type in the format: **“IP_Address”/gpio/1**, where in this example the IP_Address is **192.168.1.5**.
 
-So in the browser we will type in **192.168.1.5/gpio/1** then hit Enter. With this URL you will see that the **LED **connected to **pin D7 (GPIO13)** will turn **ON**!
-
-Your browser will also show like below.
+So in the browser we will type in **192.168.1.5/gpio/1** then hit Enter. With this URL you will see that the **LED connected to pin D7 (GPIO13)** will turn **ON**!
 
 ![GPIO-1-mobile](https://github.com/coolnumber9/aclc-ws/blob/master/images/mobile-gpio_1_close-up.png)
 
@@ -219,7 +217,7 @@ Your browser will also show like below.
 
 ![GPIO-0-mobile](https://github.com/coolnumber9/aclc-ws/blob/master/images/mobile-gpio_0_close-up.png)
 
-Well done! You can now blink the LED over a WiFi connection!
+**Well done! You can now blink the LED over a WiFi connection!**
 
 ***
 # III. Test Project: Ping a live website from the Internet
@@ -311,4 +309,4 @@ const char* password = "__ENTER_YOUR_WIFI_ACCESS_PASSWORD_HERE__";
 5. In our code, we query a request from the website **www.example.com** and display the text from the
 website page **www.example.com/index.html**.
 
-**Congratulations!** Your ESP8266 WiFi Development board is connected to the internet. We are ready to make IoT projects!!!
+**Congratulations! Your ESP8266 WiFi Development board is connected to the internet. We are ready to make IoT projects!!!**
